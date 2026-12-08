@@ -33,6 +33,10 @@ async function startServer() {
     console.error('MONGO_URI is not configured');
     process.exit(1);
   }
+  if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET is not configured');
+    process.exit(1);
+  }
 
   await mongoose.connect(process.env.MONGO_URI);
   console.log('MongoDB connected');

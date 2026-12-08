@@ -14,7 +14,7 @@ router.get('/', async (req, res, next) => {
       return res.status(200).json({ success: true, hubs: cachedHubs });
     }
 
-    const hubs = await Hub.find();
+    const hubs = await Hub.find().lean();
     cache.set('hubs:all', hubs);
     res.set('X-Cache', 'MISS');
     res.status(200).json({ success: true, hubs });
